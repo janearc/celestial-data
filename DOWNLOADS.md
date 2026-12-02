@@ -84,3 +84,56 @@ An interrupted transfer and a connection or TLS timeout are different
 failures. Keep the exact error and URL. Increasing a header wait will
 not repair a body that was cut short, and a successful range probe is
 not a completed mosaic download.
+
+## Gaia DR4
+
+Use `celestial-data gaia-tap --service ari --into products stars.adql` for
+an ADQL query against `gaiadr4`. For a target list from DR3, query
+`gaiadr4.dr3_neighbourhood` first and retain ambiguous neighbours.
+The destination VOTable takes the query file's base name. Give each query
+a distinct name. The adapter checks the TAP status, including a trailing
+overflow or error. ESA, AIP and VizieR have their own service selectors
+and table inventories. Long queries can use `--post` or `--async`.
+
+`gaia-dr4-products --into products ids.txt` requests ESA's available
+DataLink products as a FITS ZIP. Supply decimal DR4 identifiers as text.
+`gaia-bulk-range --first N --last M PATH.parquet` streams an inclusive
+range from the release's bulk archive. Use a temporary file and retain
+it after the command succeeds. Each network operation uses the host gate.
+
+`gaia-dr4-rows --table gaia_source stars.vot` writes one astrometric
+observation per line as JSON. With `--table rvs_mean_spectrum` it writes
+the native 961 flux samples, errors, and quality flags. This export reads
+ARI BINARY VOTables with their archived query, keeps identifiers as text
+and uses null for missing floating-point samples. Retain the VOTable for
+all other columns, units and release metadata.
+
+## NOIRLab Astro Data Lab
+
+Use `celestial-data find --archive noirlab --ra 251.24756 --dec 2.00623 --radius 0.01 --most 3`
+to name the three highest-S/N DESI DR1 Milky Way Survey rows in a sky cone.
+The normal `fetch` verb retains the checked VOTable, for example with
+`--into products --most 3`. Data Lab's TAP translator rejects the standard
+ADQL `POINT`/`CIRCLE` predicate, so this survey adapter uses the service's
+`Q3C_RADIAL_QUERY` cone function.
+
+For another public table, put ADQL in a file and run
+`celestial-data noirlab-tap --into products observation.adql`. The archive
+result is a VOTable named after the query file. Whole-number identifiers keep
+their archive types. Example queries can select from TAP_SCHEMA.tables or
+TAP_SCHEMA.columns to discover a release's tables and fields. Long forms
+use `--post`; asynchronous UWS jobs use `--async`. The host gate and
+TAP overflow/error checks also apply to NOIRLab.
+
+The public endpoint and the DESI tables are documented by
+[NOIRLab Astro Data Lab](https://datalab.noirlab.edu/data/desi).
+The live cone was fetched with `celestial-data fetch --archive noirlab --ra 251.24756 --dec 2.00623 --radius 0.01 --most 3 --into /tmp/noirlab-live-25124756`; the saved VOTable reports three rows and `QUERY_STATUS=OK`.
+
+Fetch a calibrated DESI spectrum by its SPARCL UUID with
+`celestial-data noirlab-sparcl --into spectra 8b8f23eb-86b3-11ef-bf9b-525400f334e1`.
+The JSON result contains wavelength, flux, inverse variance, mask, field units,
+release, observation date and SPARCL identifiers. This live record is DESI-DR1
+target/specid 2305843041887365568, observed 2022-03-16 11:52:15.177 UTC,
+with 7,781 samples. SPARCL reports wavelength bounds 3600–9800 AA, while the
+last value in its wavelength array is 9824 AA; both the metadata and all samples
+are kept verbatim.

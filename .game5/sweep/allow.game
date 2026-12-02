@@ -1,6 +1,16 @@
 allow chroma/chroma.go author
 allow chroma/chroma_test.go author
 
+# its docs bro chill
+allow DOWNLOADS.md uuids
+
+allow noirlab/sparcl.go uuids
+
+# test
+allow cmd/celestial-data/noirlab_test.go uuids
+allow noirlab/sparcl_test.go uuids
+
+#
 # the SPHEREx pipeline's own ids for the calibration files it used, in
 # HISTORY cards of a cutout recorded as it came
 allow spherex/testdata/cutout-qr3-D2-image.fits uuids

@@ -98,8 +98,10 @@ asked twice, a POST the host's numbers do not clear, is not sent
 again, and the stop says so. every override is kept in the host's
 record, beside the wait it overrode; the newest twenty are kept.
 `find`, `fetch`, `fetch-set`, `papers`, `ads`, `ntrs`, `ntrs-fetch`,
-`terrain-index`, `terrain-fetch`, `noaa-crm` and `documents` take the
-switch, as does `caltech`.
+`terrain-index`, `terrain-fetch`, `noaa-crm`, `copernicus-dem`,
+`documents` and `caltech` take the switch. `copernicus-dem` asks a
+tile's size outside the gentles because its bucket answers 403 for a
+tile it does not publish, and takes the tile itself through them.
 
 a stop in a later run reads like this, on one line:
 
@@ -149,6 +151,20 @@ given by a host:
 
 a host's own numbers take the place of these, and are in its package's
 `numbers.yaml`, each with its reason.
+
+## crossref citations
+
+Look up a bare DOI in Crossref's public metadata:
+
+```sh
+celestial-data crossref 10.1029/2006GL029145
+```
+
+The result is JSON with the DOI, title, authors, journal and publication
+date where supplied. The adapter checks that Crossref returned the DOI asked
+for. It does not obtain the paper or verify a claim in it. To show what a
+measurement rests on, keep the citation with the page and passage that a
+reader checked; the DOI helps another reader find the work.
 
 ## caltech documents
 
@@ -443,11 +459,14 @@ celestial-data earth-find usgs-3dep --bounds=-123,37,-122,38 --most 3
 celestial-data earth-find nasa-gibs --bounds=-123,37,-122,38 --text "Black Marble"
 celestial-data earth-fetch nws --point 37.8,-122.4 --into earth-data
 celestial-data earth-fetch usgs-water-quality --bounds=-122.55,37.7,-122.3,37.9 --into earth-data
+celestial-data earth-find usgs-3dep-raster --bounds=-170.4,57.05,-170.1,57.25 --text n58w171
+celestial-data earth-fetch noaa-kd490 --bounds=-122.5,37.7,-122.3,37.9 --into earth-data
 ```
 
 | Source | Input | Product |
 | --- | --- | --- |
 | `usgs-3dep` | bounds | The National Map lidar point cloud files |
+| `usgs-3dep-raster` | bounds, optional text filter | The National Map elevation GeoTIFF products |
 | `nasa-gibs` | bounds, optional text filter | dated Worldview JPEG snapshots |
 | `asf` | bounds | public radar interferogram browse images |
 | `opensky` | bounds | one current state-vector JSON response |
@@ -456,6 +475,7 @@ celestial-data earth-fetch usgs-water-quality --bounds=-122.55,37.7,-122.3,37.9 
 | `terrain-tiles` | bounds | Mapzen Terrarium PNG elevations up to zoom 14 |
 | `terrain-tiles-offshore` | bounds | Mapzen Terrarium regional relief up to zoom 10 |
 | `noaa-etopo` | bounds | native NOAA ETOPO 2022 15-arc-second CSV elevation subset |
+| `noaa-kd490` | bounds, optional date | NOAA VIIRS daily 4 km Kd(490) CSV window |
 | `usgs-water-quality` | bounds, optional text filter | USGS latest continuous water observations in GeoJSON |
 
 `usgs-water-quality` offers separate snapshots for turbidity (63680),
@@ -475,6 +495,25 @@ that constituent. The measurements do not directly specify rendering
 extinction or imply uniform conditions over the area.
 See the [USGS latest continuous API](https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous).
 
+`usgs-3dep-raster` searches The National Map's elevation catalog and
+accepts a case-insensitive title or filename filter in `--text`. Product
+descriptions retain the catalog byte count and metadata URL. The actual
+transfer is unsized because historical catalog sizes can differ from the
+served representation. The search follows up to ten catalog pages, with
+up to 100 records per page, and refuses larger searches that need more.
+The source raster and its metadata determine its resolution, datum and
+NoData values. See the [National Map API](https://tnmaccess.nationalmap.gov/api/v1/products).
+
+`noaa-kd490` retains a NOAA VIIRS daily CSV window with bounds up to
+0.5 degrees per side. A `--text YYYY-MM-DD` asks for a dated observation;
+otherwise it requests the latest available day. Windows crossing
+Greenwich are split into two files because this dataset uses 0–360°
+longitudes. The returned time and coordinates describe the chosen
+satellite pixels, which may be missing over land or clouds. Kd(490)
+describes downwelling irradiance attenuation at 490 nm, not beam
+extinction or three-channel material coefficients. See [NOAA dataset
+metadata](https://oceanwatch.pifsc.noaa.gov/erddap/info/noaa_snpp_kd490_daily/index.html).
+
 The Terrarium sources choose one zoom where the complete tile set fits
 `--most`. Tile zoom and native source resolution are different. The
 [Mapzen source inventory](https://registry.opendata.aws/terrain-tiles/)
@@ -484,7 +523,7 @@ documents the component datasets.
 has separate latitude, longitude, and elevation columns. See the
 [NOAA ETOPO model documentation](https://www.ncei.noaa.gov/products/etopo-global-relief-model).
 
-The three catalog adapters default to 10 results. Use `--most` to
+Catalog searches default to 10 results. Use `--most` to
 set a limit between 1 and 50. A dry fetch lists destinations without
 writing files. Catalog and station lookups still make their requests.
 

@@ -211,6 +211,31 @@ func (tool command) declared() *pzm.Tool {
 		append(searching(), insisting()...)...)
 	into := pzm.Value("into", verb.NoShort, "the folder to bring files "+
 		"into")
+	declared.Verb("gaia-dr4-rows", verb.NoShort, "reads DR4 astrometry or RVS spectra into science batches",
+		"Read a checked BINARY Gaia DR4 VOTable. Write one JSON observation per line. Preserve integer IDs and missing samples.", "Example_gaiaDR4Rows", verb.NewFacts(verb.WritesTo("standard output"), verb.LeavesAlone, verb.ThisMachine, verb.NoOne, verb.Light), tool.gaiaDR4Rows,
+		pzm.Value("table", verb.NoShort, "gaia_source or rvs_mean_spectrum"))
+	declared.Verb("noirlab-tap", verb.NoShort, "queries a public NOIRLab Astro Data Lab catalogue",
+		"Give an ADQL file and --into. The checked VOTable takes the query file's base name. Use TAP_SCHEMA.tables and TAP_SCHEMA.columns to discover other catalogues.",
+		"Example_noirlabTap", fetching, tool.announcing(tool.noirlabTap), into,
+		pzm.Switch("async", verb.NoShort, "submit a TAP job and wait for its result"),
+		pzm.Switch("post", verb.NoShort, "send a long synchronous query as a form"))
+	declared.Verb("noirlab-sparcl", verb.NoShort, "fetches one public SPARCL spectrum by UUID",
+		"Give a SPARCL UUID and --into. The normalized JSON keeps wavelength, flux, inverse variance, mask and provider units.",
+		"Example_noirlabSparcl", fetching, tool.announcing(tool.noirlabSparcl), into)
+	declared.Verb("gaia-tap", verb.NoShort, "downloads a Gaia TAP result",
+		"Give an ADQL file. The result is kept as a VOTable with the same base name.",
+		"Example_gaiaTap", fetching, tool.announcing(tool.gaiaTap),
+		into, pzm.Value("service", verb.NoShort, "esa, aip, ari or vizier; default esa"),
+		pzm.Switch("async", verb.NoShort, "submit a TAP job for a long query"),
+		pzm.Switch("post", verb.NoShort, "send a long synchronous query as a form"))
+	declared.Verb("gaia-dr4-products", verb.NoShort, "downloads available DR4 DataLink products",
+		"Give a file of DR4 source IDs, one per line. ESA's complete DataLink bundle is kept as a ZIP of FITS files.",
+		"Example_gaiaDR4Products", fetching, tool.announcing(tool.gaiaDR4Products), into)
+	declared.Verb("gaia-bulk-range", verb.NoShort, "reads bytes of an official Gaia DR4 bulk file",
+		"Give the Parquet path relative to Gaia/gdr4, and the inclusive first and last byte. The selected bytes are written to standard output.",
+		"Example_gaiaBulkRange", bringing("standard output"), tool.announcing(tool.gaiaBulkRange),
+		pzm.Value("first", verb.NoShort, "first byte, indexed from zero"),
+		pzm.Value("last", verb.NoShort, "last byte, inclusive"))
 	declared.Verb("terrain-index", verb.NoShort, "keeps the USGS Hawaii "+
 		"elevation catalogue",
 		"Fetch the USGS 1/3 arc-second elevation "+
@@ -253,6 +278,11 @@ func (tool command) declared() *pzm.Tool {
 		tool.adsVerb, append([]pzm.Flag{pzm.Value("most", verb.NoShort,
 			"how many papers to show, the newest first; ads-most "+
 				"when none")}, insisting()...)...)
+	declared.Verb("crossref", verb.NoShort, "looks up a DOI's citation",
+		"Reads a DOI's registered metadata from Crossref as JSON. "+
+			"This identifies a work; it does not verify claims in its text.",
+		"Example_crossref", asking, tool.fetchingWithOverride(tool.crossrefVerb),
+		insisting()...)
 	declared.Verb("ntrs", verb.NoShort, "searches NASA's Technical "+
 		"Reports Server for citations", ntrsPage, "Example_ntrs",
 		asking, tool.ntrsVerb, ntrsFlags()...)
@@ -266,6 +296,11 @@ func (tool command) declared() *pzm.Tool {
 		"Example_crm",
 		fetching, tool.fetchingWithOverride(tool.crmVerb),
 		append(crmFlags(), insisting()...)...)
+	declared.Verb("copernicus-dem", verb.NoShort, "brings the Copernicus "+
+		"surface model tiles for a place home", copernicusPage,
+		"Example_copernicusDem", fetching,
+		tool.fetchingWithOverride(tool.copernicusVerb),
+		append(copernicusFlags(), insisting()...)...)
 	declared.Verb("tiff", verb.NoShort, "reads a TIFF's first directory "+
 		"back", tiffPage, "Example_tiff", listing, tool.tiffVerb,
 		pzm.Value("file", verb.NoShort, "local TIFF file"))

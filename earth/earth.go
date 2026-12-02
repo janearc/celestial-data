@@ -65,9 +65,11 @@ var providers = map[string]struct {
 	"open-meteo":             {"point", findOpenMeteo},
 	"opensky":                {"bounds", findOpenSky},
 	"usgs-3dep":              {"bounds, most", findUSGS},
+	"usgs-3dep-raster":       {"bounds, most, text", findUSGSRaster},
 	"terrain-tiles":          {"bounds, most", findTerrainTiles},
 	"terrain-tiles-offshore": {"bounds, most", findOffshoreTiles},
 	"noaa-etopo":             {"bounds", findETOPO},
+	"noaa-kd490":             {"bounds, text", findNOAAKd490},
 	"usgs-water-quality":     {"bounds, most, text", findWaterQuality},
 }
 

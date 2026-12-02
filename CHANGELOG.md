@@ -1,5 +1,12 @@
 # changelog
 
+## v0.0.7 2 dec
+
+added:
+
+- gaia dr4 data
+- copernicus-dem
+
 ## v0.0.5 23 november
 
 - `netcdf` is back, and the grissom set brings its ERA-40 weather file
@@ -9,8 +16,19 @@
 
 ## v0.0.4 18 november
 
+2026-11-20
+
+- `copernicus-dem` brings home the one-degree tiles of the Copernicus
+  30 metre digital surface model that cover a `--point` or `--bounds`,
+  with FETCHED.md beside them: the licence and attribution, and each
+  tile's bytes and SHA256. A tile the bucket does not publish is said
+  to be not public, by name, and nothing is fetched in its place.
+
 2026-11-18
 
+- `earth-find` and `earth-fetch` search National Map elevation GeoTIFFs
+  as `usgs-3dep-raster`, and retain NOAA VIIRS daily Kd(490) windows
+  as `noaa-kd490`.
 - requires celestial v0.0.10, whose forced photometry the `spectrum`
   command uses.
 - `earth-sources`, `earth-find` and `earth-fetch` list and bring home

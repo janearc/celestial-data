@@ -337,7 +337,7 @@ func (each field) value(cell []byte, elements int) any {
 	if each.arraysize == "" {
 		return element(each.datatype, cell)
 	}
-	return array{}
+	return array{datatype: each.datatype, bytes: cell}
 }
 
 // element is one number or truth at the front of its bytes. The truth
@@ -375,8 +375,36 @@ func truth(mark byte) any {
 	return nil
 }
 
-// array is a cell that holds an array of numbers, stepped over.
-type array struct{}
+// array retains the archive bytes until a caller asks for the numeric vector.
+type array struct {
+	datatype string
+	bytes    []byte
+}
+
+// Vector reads a BINARY numeric vector without losing its precision or masks.
+func (table *Table) Vector(at int, name string) ([]float64, error) {
+	v, err := table.cell(at, name)
+	if err != nil {
+		return nil, err
+	}
+	a, ok := v.(array)
+	if !ok || a.datatype == "boolean" {
+		return nil, fmt.Errorf("%s in row %d is not a numeric vector", name, at)
+	}
+	width, _ := widthOf(a.datatype)
+	out := make([]float64, len(a.bytes)/width)
+	for i := range out {
+		switch x := element(a.datatype, a.bytes[i*width:]).(type) {
+		case float64:
+			out[i] = x
+		case float32:
+			out[i] = float64(x)
+		case int64:
+			out[i] = float64(x)
+		}
+	}
+	return out, nil
+}
 
 // fromCells reads the rows of `TABLEDATA`, one XML cell to a field.
 func (table *Table) fromCells(rows [][]string) error {

@@ -1,4 +1,4 @@
-written by `game signature` and committed. taken at cf8ef80.
+written by `game signature` and committed. taken at 0ea4abe-dirty.
 
 # signature
 
@@ -6,7 +6,7 @@ written by `game signature` and committed. taken at cf8ef80.
 
 | directory | go | test | ratio | other | files |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| . | 979 | 1762 | 1.8 | 1284 | 19 |
+| . | 979 | 1762 | 1.8 | 1387 | 19 |
 | .game5 | 0 | 0 | - | 6 | 1 |
 | .game5/excludes | 0 | 0 | - | 5 | 1 |
 | .game5/lint | 0 | 0 | - | 21 | 3 |
@@ -32,12 +32,14 @@ written by `game signature` and committed. taken at cf8ef80.
 | chroma | 116 | 181 | 1.6 | 0 | 3 |
 | chroma/testdata | 0 | 0 | - | 381 | 4 |
 | cited-sources | 0 | 0 | - | 1938 | 3 |
-| cmd/celestial-data | 3677 | 5364 | 1.5 | 112 | 44 |
+| cmd/celestial-data | 4572 | 5827 | 1.3 | 112 | 56 |
 | cmd/celestial-data-secrets | 410 | 768 | 1.9 | 10 | 7 |
-| cmd/celestial-data/testdata | 0 | 0 | - | 43 | 1 |
+| cmd/celestial-data/testdata | 0 | 0 | - | 50 | 7 |
+| copernicus | 286 | 289 | 1.0 | 118 | 4 |
+| crossref | 104 | 73 | 0.7 | 10 | 3 |
 | dasch | 727 | 1459 | 2.0 | 65 | 12 |
 | dasch/testdata | 0 | 0 | - | 63 | 3 |
-| earth | 712 | 378 | 0.5 | 68 | 11 |
+| earth | 855 | 480 | 0.6 | 70 | 15 |
 | gaia | 817 | 1352 | 1.7 | 0 | 8 |
 | gaia/testdata | 0 | 0 | - | 27 | 1 |
 | galah | 583 | 901 | 1.5 | 33 | 9 |
@@ -67,6 +69,7 @@ written by `game signature` and committed. taken at cf8ef80.
 | nistxray/testdata | 0 | 0 | - | 3456 | 8 |
 | noaacrm | 458 | 179 | 0.4 | 88 | 5 |
 | noaacrm/testdata | 0 | 0 | - | 109 | 2 |
+| noirlab | 231 | 91 | 0.4 | 0 | 4 |
 | ntrs | 484 | 726 | 1.5 | 44 | 5 |
 | ntrs/testdata | 0 | 0 | - | 91 | 9 |
 | nustar | 113 | 153 | 1.4 | 0 | 3 |
@@ -88,7 +91,7 @@ written by `game signature` and committed. taken at cf8ef80.
 | spherex/spectrum/testdata | 0 | 0 | - | 16874 | 1 |
 | spherex/testdata | 0 | 0 | - | 88 | 3 |
 | starhorse | 336 | 355 | 1.1 | 29 | 8 |
-| tap | 275 | 339 | 1.2 | 0 | 4 |
+| tap | 348 | 339 | 1.0 | 0 | 5 |
 | tap/testdata | 0 | 0 | - | 49 | 2 |
 | tess | 98 | 250 | 2.6 | 0 | 2 |
 | tess/testdata | 0 | 0 | - | 10 | 10 |
@@ -97,31 +100,31 @@ written by `game signature` and committed. taken at cf8ef80.
 | usgs | 258 | 508 | 2.0 | 37 | 5 |
 | usgs/testdata | 0 | 0 | - | 29 | 2 |
 | usno | 38 | 68 | 1.8 | 0 | 2 |
-| votable | 485 | 595 | 1.2 | 0 | 2 |
+| votable | 513 | 595 | 1.2 | 0 | 2 |
 | votable/testdata | 0 | 0 | - | 119 | 5 |
 | web | 2313 | 3318 | 1.4 | 65 | 24 |
 | web/testdata | 0 | 0 | - | 111 | 1 |
-| total | 24441 | 41371 | 1.7 | 31547 | 584 |
+| total | 26201 | 42389 | 1.6 | 31787 | 618 |
 
 ## by language
 
 | language | files | lines |
 | --- | ---: | ---: |
-| go | 143 | 24441 |
-| go test | 188 | 41371 |
-| markdown | 18 | 1677 |
+| go | 157 | 26201 |
+| go test | 199 | 42389 |
+| markdown | 20 | 1904 |
 | yaml | 53 | 2804 |
 | json | 43 | 2260 |
 | game | 12 | 67 |
-| other | 127 | 24739 |
+| other | 134 | 24752 |
 
 ## go tests against go
 
 packages by band.
 
 ```
-fewer            5  #####
-about as many   20  ####################
+fewer            7  #######
+about as many   21  #####################
 twice           28  ############################
 five times       1  #
 more             0
@@ -129,6 +132,6 @@ more             0
 
 ## totals
 
-lines     go 24441, go test 41371, everything 97359
-files     584
-packages  54
+lines     go 26201, go test 42389, everything 100377
+files     618
+packages  57

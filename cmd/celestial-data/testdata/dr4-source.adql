@@ -1,0 +1,1 @@
+SELECT source_id FROM gaiadr4.gaia_source WHERE source_id = 4081136684118965760

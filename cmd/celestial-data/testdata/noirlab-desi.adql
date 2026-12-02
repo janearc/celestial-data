@@ -1,0 +1,1 @@
+SELECT source_id, targetid, vrad, vrad_err, rvs_warn, snr_med FROM desi_dr1.mws WHERE source_id = 4385671099714045824

@@ -71,6 +71,7 @@ func Example_archives() {
 	// galah            GALAH DR4's allstar: each star's parameters and abundances
 	// bsc5             the Yale Bright Star Catalogue, naked-eye stars
 	// sdssv            SDSS-V DR19's BOSS spectra, as SkyServer lists them
+	// noirlab          NOIRLab Astro Data Lab: DESI DR1 stellar catalogue in a sky cone
 	// lamost           LAMOST DR10's low and medium resolution spectra, by TAP
 	// keck             the Keck Observatory Archive's HIRES frames and spectra
 	// astronn          astroNN's APOGEE DR17 ages, distances and orbits
@@ -144,4 +145,49 @@ func TestEveryVerbHasItsExample(t *testing.T) {
 	if err := tool.declared().Examples(os.DirFS(".")); err != nil {
 		t.Error(err)
 	}
+}
+
+// A DR4 table is read from a file on disk into one JSON line per source.
+// A missing sample stays null; nothing is asked of the network.
+// The fixture is hand-made, not an archive reply: one source with round
+// numbers, and no radial velocity.
+func Example_gaiaDR4RowsFromFile() {
+	fmt.Print(said("gaia-dr4-rows", "--table", "gaia_source",
+		"testdata/gaia-dr4-source.vot"))
+	// Output:
+	// {"dec":-29.0078106,"dec_error":0.0125,"dec_parallax_corr":0,"dec_pmdec_corr":0,"dec_pmra_corr":0,"parallax":0.125,"parallax_error":0.0125,"parallax_pmdec_corr":0,"parallax_pmra_corr":0,"pmdec":-5.5,"pmdec_error":0.0125,"pmra":-3.5,"pmra_error":0.0125,"pmra_pmdec_corr":0,"ra":266.4168371,"ra_dec_corr":0,"ra_error":0.0125,"ra_parallax_corr":0,"ra_pmdec_corr":0,"ra_pmra_corr":0,"radial_velocity":null,"radial_velocity_error":null,"ref_epoch":2017.5,"ruwe":1,"source_id":"4295806720"}
+}
+
+// A dry run of a TAP download prints the address it would ask. It asks
+// nothing.
+func Example_gaiaTap() {
+	fmt.Print(said("gaia-tap", "--into", "gaia", "--dry-run",
+		"testdata/gaia-example.adql"))
+	// Output:
+	// https://gea.esac.esa.int/tap-server/tap/sync?FORMAT=votable&LANG=ADQL&QUERY=SELECT+TOP+3+source_id+FROM+gaiadr3.gaia_source&REQUEST=doQuery
+}
+
+// A dry run of a DR4 products download prints the DataLink address it
+// would ask for the source IDs in the file. It asks nothing.
+func Example_gaiaDR4Products() {
+	fmt.Print(said("gaia-dr4-products", "--into", "gaia", "--dry-run",
+		"testdata/gaia-dr4-ids.txt"))
+	// Output:
+	// https://gea.esac.esa.int/data-server/data?DATA_STRUCTURE=DATAMODEL_STANDARD&FORMAT=fits&ID=4295806720&LINKING_PARAMETER=SOURCE_ID&RELEASE=Gaia+DR4&RETRIEVAL_TYPE=ALL&USE_ZIP_ALWAYS=true&VALID_DATA=false
+}
+
+// A bulk range whose last byte comes before its first is refused before
+// anything is asked of the network, and the refusal says what to give.
+func Example_gaiaBulkRangeRefused() {
+	var out, errs bytes.Buffer
+	tool := command{picked: celestialdata.NewMeasured(numbersFile,
+		numbersRaw), sets: standardSets()}
+	code := tool.run([]string{"gaia-bulk-range", "--first", "9",
+		"--last", "1", "gaia_source/part-0.parquet"},
+		strings.NewReader(""), &out, &errs)
+	fmt.Println(code != exitOK, out.String() == "")
+	fmt.Print(errs.String())
+	// Output:
+	// true true
+	// celestial-data gaia-bulk-range: give a DR4 Parquet path and an inclusive byte range
 }

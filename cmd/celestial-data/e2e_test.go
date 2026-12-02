@@ -10,9 +10,9 @@ import (
 // stampedCommit is the commit the end-to-end binary is stamped with.
 const stampedCommit = "abc1234"
 
-// binary builds celestial-data into a folder of the test's own and returns its
-// path. The build is stamped as game stamps it.
-func binary(t *testing.T) string {
+// builtBinary builds celestial-data into a folder of the test's own and returns
+// its path. The build is stamped as game stamps it.
+func builtBinary(t *testing.T) string {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "celestial-data")
 	stamp := "-X main.build=" + stampedCommit +
@@ -42,7 +42,7 @@ func runs(t *testing.T, path string, words ...string) (string, int) {
 // its archives. None of it can ask the network, even when a change to
 // the code goes wrong; find and fetch are held by the examples instead.
 func TestTheBuiltBinaryAnswers(t *testing.T) {
-	path := binary(t)
+	path := builtBinary(t)
 	for _, each := range []struct {
 		words []string
 		want  string

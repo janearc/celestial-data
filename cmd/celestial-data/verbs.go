@@ -33,6 +33,7 @@ import (
 	"github.com/janearc/celestial-data/naturalearth"
 	"github.com/janearc/celestial-data/netcdf"
 	"github.com/janearc/celestial-data/nistxray"
+	"github.com/janearc/celestial-data/noirlab"
 	"github.com/janearc/celestial-data/ntrs"
 	"github.com/janearc/celestial-data/nustar"
 	"github.com/janearc/celestial-data/plates"
@@ -174,6 +175,7 @@ var holdsByName = map[string]string{
 	"bsc5": "the Yale Bright Star Catalogue, naked-eye stars",
 	"sdssv": "SDSS-V DR19's BOSS spectra, as " +
 		"SkyServer lists them",
+	"noirlab": "NOIRLab Astro Data Lab: DESI DR1 stellar catalogue in a sky cone",
 	"lamost": "LAMOST DR10's low and medium resolution " +
 		"spectra, by TAP",
 	"keck": "the Keck Observatory Archive's HIRES " +
@@ -344,6 +346,8 @@ func known(get web.Web, with *settings) ([]celestialdata.Archive, error) {
 	asked.keep(bright, err)
 	boss, err := sdssv.New(get, with.most)
 	asked.keep(boss, err)
+	noir, err := noirlab.New(with.most)
+	asked.keep(noir, err)
 	fibres, err := lamost.New(get, with.most)
 	asked.keep(fibres, err)
 	echelle, err := keck.New(get, with.most)
