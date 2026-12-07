@@ -240,7 +240,7 @@ func apply(read numbers.Numbers, name string,
 	set func(*Policy, float64) error, policy *Policy) error {
 	number, err := read.Get(name)
 	if err == nil {
-		err = set(policy, number.Value)
+		err = set(policy, number.Value())
 	}
 	if err != nil {
 		return fmt.Errorf("%s: %w", name, err)

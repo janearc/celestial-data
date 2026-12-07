@@ -1,4 +1,4 @@
-written by `game signature` and committed. taken at 0ea4abe-dirty.
+written by `game signature` and committed. taken at f50157d.
 
 # signature
 
@@ -6,13 +6,13 @@ written by `game signature` and committed. taken at 0ea4abe-dirty.
 
 | directory | go | test | ratio | other | files |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| . | 979 | 1762 | 1.8 | 1387 | 19 |
+| . | 979 | 1762 | 1.8 | 1394 | 19 |
 | .game5 | 0 | 0 | - | 6 | 1 |
 | .game5/excludes | 0 | 0 | - | 5 | 1 |
 | .game5/lint | 0 | 0 | - | 21 | 3 |
 | .game5/omissions | 0 | 0 | - | 9 | 1 |
 | .game5/runs | 0 | 0 | - | 15 | 5 |
-| .game5/sweep | 0 | 0 | - | 11 | 1 |
+| .game5/sweep | 0 | 0 | - | 21 | 1 |
 | ads | 539 | 1370 | 2.5 | 32 | 10 |
 | ads/testdata | 0 | 0 | - | 29 | 6 |
 | apogee | 557 | 843 | 1.5 | 29 | 9 |
@@ -32,7 +32,7 @@ written by `game signature` and committed. taken at 0ea4abe-dirty.
 | chroma | 116 | 181 | 1.6 | 0 | 3 |
 | chroma/testdata | 0 | 0 | - | 381 | 4 |
 | cited-sources | 0 | 0 | - | 1938 | 3 |
-| cmd/celestial-data | 4572 | 5827 | 1.3 | 112 | 56 |
+| cmd/celestial-data | 4730 | 5894 | 1.2 | 112 | 58 |
 | cmd/celestial-data-secrets | 410 | 768 | 1.9 | 10 | 7 |
 | cmd/celestial-data/testdata | 0 | 0 | - | 50 | 7 |
 | copernicus | 286 | 289 | 1.0 | 118 | 4 |
@@ -104,18 +104,18 @@ written by `game signature` and committed. taken at 0ea4abe-dirty.
 | votable/testdata | 0 | 0 | - | 119 | 5 |
 | web | 2313 | 3318 | 1.4 | 65 | 24 |
 | web/testdata | 0 | 0 | - | 111 | 1 |
-| total | 26201 | 42389 | 1.6 | 31787 | 618 |
+| total | 26359 | 42456 | 1.6 | 31804 | 620 |
 
 ## by language
 
 | language | files | lines |
 | --- | ---: | ---: |
-| go | 157 | 26201 |
-| go test | 199 | 42389 |
-| markdown | 20 | 1904 |
+| go | 158 | 26359 |
+| go test | 200 | 42456 |
+| markdown | 20 | 1911 |
 | yaml | 53 | 2804 |
 | json | 43 | 2260 |
-| game | 12 | 67 |
+| game | 12 | 77 |
 | other | 134 | 24752 |
 
 ## go tests against go
@@ -132,6 +132,6 @@ more             0
 
 ## totals
 
-lines     go 26201, go test 42389, everything 100377
-files     618
+lines     go 26359, go test 42456, everything 100619
+files     620
 packages  57

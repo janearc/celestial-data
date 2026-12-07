@@ -33,7 +33,7 @@ func seconds(t *testing.T, name string) time.Duration {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return web.Seconds(number.Value)
+	return web.Seconds(number.Value())
 }
 
 // morning is when the clocks in these tests begin. It's defined: any

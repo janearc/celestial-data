@@ -1,5 +1,15 @@
 # changelog
 
+## v0.0.8
+
+changed:
+
+- puzzlemouth is pinned at v0.1.5 (was v0.1.3) and celestial at v0.0.13
+  (was v0.0.10), the first celestial built for it. puzzlemouth v0.1.5 has
+  breaking Go API changes: numbers and config lines are read through
+  methods (`number.Value()`, `line.Words()`, `line.Tail()`, `line.At()`)
+  and not fields. Nothing a user runs changes.
+
 ## v0.0.7 2 dec
 
 added:

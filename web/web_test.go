@@ -44,7 +44,7 @@ func seconds(t *testing.T, name string) time.Duration {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return web.Seconds(number.Value)
+	return web.Seconds(number.Value())
 }
 
 // patient is a client that waits long enough for a local server, with no

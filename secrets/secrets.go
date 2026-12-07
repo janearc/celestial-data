@@ -143,14 +143,14 @@ type place struct {
 // SetLine reads a config line into a place. It refuses a service that is
 // not known and an item that is not an op:// reference to an item.
 func (where *place) SetLine(line config.Line) error {
-	name := line.Words[serviceWord]
+	name := line.Words()[serviceWord]
 	if _, err := find(name); err != nil {
 		return err
 	}
-	if err := itemRefusal(line.Tail); err != nil {
+	if err := itemRefusal(line.Tail()); err != nil {
 		return err
 	}
-	where.service, where.item, where.at = name, line.Tail, line.At
+	where.service, where.item, where.at = name, line.Tail(), line.At()
 	return nil
 }
 

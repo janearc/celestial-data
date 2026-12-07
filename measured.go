@@ -33,7 +33,7 @@ func (kept *Measured) Get(name string) (float64, error) {
 	if err != nil {
 		return math.NaN(), fmt.Errorf("%s: %w", kept.file, err)
 	}
-	return number.Value, nil
+	return number.Value(), nil
 }
 
 // Value is the number of a name. The numbers file is built into the

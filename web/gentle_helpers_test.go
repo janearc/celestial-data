@@ -109,7 +109,7 @@ func (held kept) Get(name string) (float64, error) {
 	if err != nil {
 		return 0, err
 	}
-	return number.Value, nil
+	return number.Value(), nil
 }
 
 // exampleNumbers is the tests' numbers file, as web.Numbers.

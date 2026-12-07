@@ -263,6 +263,8 @@ func (tool command) declared() *pzm.Tool {
 		"named set home", fetchSetPage, "Example_fetchSet", fetchingSet,
 		tool.announcing(tool.setVerb),
 		append([]pzm.Flag{into}, insisting()...)...)
+	declared.Verb("source", verb.NoShort, "fetches a cited primary source",
+		sourcePage, "Example_source", fetching, tool.sourceVerb, into)
 	declared.Verb("papers", verb.NoShort, "brings papers home from "+
 		"arXiv, gently", papersPage, "Example_papers", fetchingPapers,
 		tool.announcing(tool.papersVerb),
